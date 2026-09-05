@@ -10,16 +10,7 @@
 # include "libft.h"
 # include "mlx.h"
 
-/* Duvar yonleri ve texture dizilerinin boyutu */
 
-typedef enum e_wall
-{
-	WALL_NORTH,
-	WALL_SOUTH,
-	WALL_WEST,
-	WALL_EAST,
-	WALL_COUNT
-}	t_wall;
 
 /* Harita verileri */
 
@@ -44,27 +35,34 @@ typedef struct s_actor
 
 /* Gorunum ayarlari ve grafik kaynaklari */
 
+typedef struct s_texture
+{
+	char	*path;
+	void	*img;
+	char	*pixels;
+	int		width;
+	int		height;
+	int		bpp;
+	int		row_bytes;
+	int		endian;
+}	t_texture;
+
 typedef struct s_gfx
 {
-	char	*tex_path[WALL_COUNT];   /* Texture yolları */
-	int		floor_color;            /* Zemin rengi */
-	int		ceil_color;             /* Tavan rengi */
-	void	*mlx;                   /* MLX bağlantısı */
-	void	*win;                   /* Pencere */
-	void	*img;                   /* Ekran görüntüsü */
-	char	*pixels;                /* Ekran piksel belleği */
-	int		bpp;                    /* Piksel başına bit */
-	int		row_bytes;              /* Satır başına byte */
-	int		endian;                 /* Byte sırası */
-	void	*tex_img[WALL_COUNT];    /* Texture görüntüleri */
-	char	*tex_pixels[WALL_COUNT]; /* Texture piksel bellekleri */
-	int		tex_width[WALL_COUNT];  /* Texture genişlikleri */
-	int		tex_height[WALL_COUNT]; /* Texture yükseklikleri */
-	int		tex_bpp[WALL_COUNT];    /* Texture piksel bit sayıları */
-	int		tex_row[WALL_COUNT];    /* Texture satır byte sayıları */
-	int		tex_endian[WALL_COUNT]; /* Texture byte sıraları */
+	t_texture	north;
+	t_texture	south;
+	t_texture	west;
+	t_texture	east;
+	int			floor_color;
+	int			ceil_color;
+	void		*mlx;
+	void		*win;
+	void		*img;
+	char		*pixels;
+	int			bpp;
+	int			row_bytes;
+	int			endian;
 }	t_gfx;
-
 
 /* Tek bir isinin DDA ve cizim verileri */
 
