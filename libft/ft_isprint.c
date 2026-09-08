@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isprint.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sdadak <sdadak@student.42istanbul.com      +#+  +:+       +#+        */
+/*   By: bkara <bkara@student.42istanbul.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/14 15:15:59 by sdadak            #+#    #+#             */
-/*   Updated: 2025/06/14 15:17:20 by sdadak           ###   ########.fr       */
+/*   Created: 2025/05/30 19:02:16 by bkara             #+#    #+#             */
+/*   Updated: 2025/05/31 17:30:49 by bkara            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_isprint(int c)
+int	ft_isprint(int b)
 {
-	if (c >= 32 && c <= 126)
+	if (b >= 32 && b <= 126)
 		return (1);
 	return (0);
 }

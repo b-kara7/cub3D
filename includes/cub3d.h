@@ -37,14 +37,14 @@ typedef struct s_actor
 
 typedef struct s_texture
 {
-	char	*path;
-	void	*img;
-	char	*pixels;
-	int		width;
-	int		height;
-	int		bpp;
-	int		row_bytes;
-	int		endian;
+	char	*file_path;
+	void	*image;
+	char	*pixel_data;
+	int		width_x;
+	int		height_y;
+	int		pixel_bits;
+	int		line_bytes;
+	int		byte_order;
 }	t_texture;
 
 typedef struct s_gfx
@@ -63,6 +63,7 @@ typedef struct s_gfx
 	int			row_bytes;
 	int			endian;
 }	t_gfx;
+
 
 /* Tek bir isinin DDA ve cizim verileri */
 
@@ -93,5 +94,12 @@ typedef struct s_project
 	t_gfx	gfx;    /* Renkler, texture'lar ve MLX kaynakları */
 	t_ray	ray;    /* İşlenen ışının hesapları */
 }	t_project;
+
+
+void	texture_start(t_texture *texture);
+int	parse_file(t_project *data, char *filename);
+int	parse_config_line(t_project *data, char *line);
+int	store_map_line(t_project *data, char *line);
+
 
 #endif
