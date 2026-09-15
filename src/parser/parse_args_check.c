@@ -18,17 +18,17 @@ int	check_args(int argc, char **argv)
 {
 	if (argc != 2)
 	{
-		write(2, "Error\nYou need to give one map file.\n", 38);
+		write(2, "Error\nYou need to give one map file.\n", 37);
 		return (1);
 	}
 	if (!argv[1])
 	{
-		write(2, "Error\nMap file is missing.\n", 28);
+		write(2, "Error\nMap file is missing.\n", 27);
 		return (1);
 	}
 	if (!has_cub_extension(argv[1]))
 	{
-		write(2, "Error\nFile name has to end with .cub\n", 38);
+		write(2, "Error\nFile name has to end with .cub\n", 37);
 		return (1);
 	}
 	return (0);
