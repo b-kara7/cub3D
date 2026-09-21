@@ -2,11 +2,15 @@
 
 static int	is_config_line(char *line)
 {
-	if (!ft_strncmp(line, "NO ", 3) || !ft_strncmp(line, "SO ", 3))
+	if (!line)
+		return (0);
+	while (*line == ' ' || *line == '\t')
+		line++;
+	if (config_matches(line, "NO") || config_matches(line, "SO"))
 		return (1);
-	if (!ft_strncmp(line, "WE ", 3) || !ft_strncmp(line, "EA ", 3))
+	if (config_matches(line, "WE") || config_matches(line, "EA"))
 		return (1);
-	if (!ft_strncmp(line, "F ", 2) || !ft_strncmp(line, "C ", 2))
+	if (config_matches(line, "F") || config_matches(line, "C"))
 		return (1);
 	return (0);
 }
@@ -15,46 +19,79 @@ static int	is_empty_line(char *line)
 {
 	int	i;
 
+	if (!line)
+		return (0);
 	i = 0;
 	while (line[i] == ' ' || line[i] == '\t')
 		i++;
-	return (line[i] == '\n' || line[i] == '\0');
+	if (line[i] == '\0')
+		return (1);
+	return (line[i] == '\n' && line[i + 1] == '\0');
 }
 
 static int	handle_line(t_project *data, char *line, int *map_started)
 {
-	if (*map_started == 0 && is_empty_line(line))
+	if (!data || !line || !map_started)
+		return (report_error("Missing parser data."));
+	if (is_empty_line(line))
+	{
+		if (*map_started == READ_MAP)
+			*map_started = MAP_FINISHED;
 		return (0);
-	if (*map_started == 0 && is_config_line(line))
+	}
+	if (*map_started == MAP_FINISHED)
+		return (report_error("Unexpected content after the map."));
+	if (is_config_line(line))
+	{
+		if (*map_started != READ_CONFIG)
+			return (report_error("Config cannot appear after the map."));
 		return (parse_config_line(data, line));
-	*map_started = 1;
+	}
+	if (!is_map_row(line))
+		return (report_error("Unknown config or invalid map character."));
+	if (!config_complete(data))
+		return (report_error("Config is incomplete before the map."));
+	*map_started = READ_MAP;
 	return (store_map_line(data, line));
 }
 
-int	parse_file(t_project *data, char *filename)
+static int	read_lines(t_project *data, int fd)
 {
-	int		fd;
 	char	*line;
 	int		map_started;
 	int		ret;
 
-	fd = open(filename, O_RDONLY);
-	if (fd < 0)
-	{
-		write(2, "Error\nCould not open map file.\n", 32);
-		return (1);
-	}
-	map_started = 0;
-	ret = 0;
+	if (!data || fd < 0)
+		return (report_error("Invalid file reader data."));
+	map_started = READ_CONFIG;
 	line = get_next_line(fd);
-	while (line && ret == 0)
+	while (line)
 	{
 		ret = handle_line(data, line, &map_started);
 		free(line);
+		if (ret != 0)
+			return (ret);
 		line = get_next_line(fd);
 	}
-	if (line)
-		free(line);
+	if (map_started == READ_CONFIG)
+		return (report_error("Map is missing."));
+	return (0);
+}
+
+int	parse_file(t_project *data, char *filename)
+{
+	int	fd;
+	int	ret;
+
+	if (!data || !filename)
+		return (report_error("Missing project or filename."));
+	fd = open(filename, O_RDONLY);
+	if (fd < 0)
+	{
+		write(2, "Error\nCould not open map file.\n", 30);
+		return (1);
+	}
+	ret = read_lines(data, fd);
 	close(fd);
 	return (ret);
 }

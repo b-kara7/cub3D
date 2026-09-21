@@ -1,6 +1,10 @@
 #ifndef CUB3D_H
 # define CUB3D_H
 
+# define READ_CONFIG 0
+# define READ_MAP 1
+# define MAP_FINISHED 2
+
 # include <stdlib.h>
 # include <unistd.h>
 # include <fcntl.h>
@@ -100,6 +104,12 @@ void	texture_start(t_texture *texture);
 int	parse_file(t_project *data, char *filename);
 int	parse_config_line(t_project *data, char *line);
 int	store_map_line(t_project *data, char *line);
+int	config_matches(char *line, char *name);
+int	config_complete(t_project *data);
+int	is_map_row(char *line);
+int		check_args(int argc, char **argv);
+void	init_project(t_project *data);
+int		parse_color_value(char *value, int *out);
 
 
 #endif

@@ -1,5 +1,21 @@
 #include "cub3d.h"
 
+int	config_matches(char *line, char *name)
+{
+	size_t	len;
+
+	if (!line || !name)
+		return (0);
+	len = ft_strlen(name);
+	if (ft_strncmp(line, name, len) != 0)
+		return (0);
+	if (line[len] == ' ' || line[len] == '\t')
+		return (1);
+	if (line[len] == '\n' || line[len] == '\0')
+		return (1);
+	return (0);
+}
+
 static char	*cut_prefix(char *raw_line, int offset)
 {
 	char	*cut;
@@ -53,17 +69,19 @@ int	parse_config_line(t_project *data, char *raw_line)
 {
 	if (!data || !raw_line)
 		return (1);
-	if (!ft_strncmp(raw_line, "NO ", 3))
-		return (fill_texture(&data->gfx.north, raw_line, 3));
-	if (!ft_strncmp(raw_line, "SO ", 3))
-		return (fill_texture(&data->gfx.south, raw_line, 3));
-	if (!ft_strncmp(raw_line, "WE ", 3))
-		return (fill_texture(&data->gfx.west, raw_line, 3));
-	if (!ft_strncmp(raw_line, "EA ", 3))
-		return (fill_texture(&data->gfx.east, raw_line, 3));
-	if (!ft_strncmp(raw_line, "F ", 2))
-		return (fill_color(&data->gfx.floor_color, raw_line, 2));
-	if (!ft_strncmp(raw_line, "C ", 2))
-		return (fill_color(&data->gfx.ceil_color, raw_line, 2));
+	while (*raw_line == ' ' || *raw_line == '\t')
+		raw_line++;
+	if (config_matches(raw_line, "NO"))
+		return (fill_texture(&data->gfx.north, raw_line, 2));
+	if (config_matches(raw_line, "SO"))
+		return (fill_texture(&data->gfx.south, raw_line, 2));
+	if (config_matches(raw_line, "WE"))
+		return (fill_texture(&data->gfx.west, raw_line, 2));
+	if (config_matches(raw_line, "EA"))
+		return (fill_texture(&data->gfx.east, raw_line, 2));
+	if (config_matches(raw_line, "F"))
+		return (fill_color(&data->gfx.floor_color, raw_line, 1));
+	if (config_matches(raw_line, "C"))
+		return (fill_color(&data->gfx.ceil_color, raw_line, 1));
 	return (report_error("This line does not belong in the config."));
 }
