@@ -2,14 +2,14 @@ NAME = cub3D
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-CPPFLAGS = -Iincludes -Ilibft -Ignl
+CPPFLAGS = -I. -Iincludes -Ilibft -Ignl
 
 LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
 
 SRCS = main.c \
-	src/init_profect.c \
-	src/texture_start.c \
+	src/parser/init_project.c \
+	src/parser/texture_start.c \
 	src/parser/parse_args_check.c \
 	src/parser/parse_colors.c \
 	src/parser/parse_config.c \
@@ -21,6 +21,7 @@ SRCS = main.c \
 	gnl/get_next_line_utils.c
 
 OBJS = $(SRCS:.c=.o)
+DEPS = $(OBJS:.o=.d)
 
 all: $(NAME)
 
@@ -44,4 +45,8 @@ fclean: clean
 re: fclean
 	$(MAKE) all
 
-.PHONY: all clean fclean re
+FORCE:
+
+-include $(DEPS)
+
+.PHONY: all clean fclean re FORCE

@@ -12,7 +12,7 @@
 # include <string.h>
 # include <math.h>
 # include "libft.h"
-# include "mlx.h"
+/* # include "mlx.h" */
 
 
 
@@ -114,6 +114,7 @@ int		check_args(int argc, char **argv);
 int		parse_file(t_project *data, char *filename);
 int		store_map_line(t_project *data, char *line);
 void	clear_parser(t_project *data);
+int	report_error(char *message);
 
 
 #endif
