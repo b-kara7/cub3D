@@ -110,6 +110,10 @@ int	is_map_row(char *line);
 int		check_args(int argc, char **argv);
 void	init_project(t_project *data);
 int		parse_color_value(char *value, int *out);
+int		check_args(int argc, char **argv);
+int		parse_file(t_project *data, char *filename);
+int		store_map_line(t_project *data, char *line);
+void	clear_parser(t_project *data);
 
 
 #endif

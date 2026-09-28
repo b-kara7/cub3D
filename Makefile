@@ -1,1 +1,47 @@
-Makefile
+NAME = cub3D
+
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
+CPPFLAGS = -Iincludes -Ilibft -Ignl
+
+LIBFT_DIR = libft
+LIBFT = $(LIBFT_DIR)/libft.a
+
+SRCS = main.c \
+	src/init_profect.c \
+	src/texture_start.c \
+	src/parser/parse_args_check.c \
+	src/parser/parse_colors.c \
+	src/parser/parse_config.c \
+	src/parser/parse_file.c \
+	src/parser/parse_map_check.c \
+	src/parser/parse_map_store.c \
+	src/parser/parse_clear.c \
+	gnl/get_next_line.c \
+	gnl/get_next_line_utils.c
+
+OBJS = $(SRCS:.c=.o)
+
+all: $(NAME)
+
+$(NAME): $(OBJS) $(LIBFT)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
+
+$(LIBFT): FORCE
+	$(MAKE) -C $(LIBFT_DIR)
+
+%.o: %.c
+	$(CC) $(CPPFLAGS) $(CFLAGS) -MMD -MP -c $< -o $@
+
+clean:
+	$(RM) $(OBJS) $(DEPS)
+	$(MAKE) -C $(LIBFT_DIR) clean
+
+fclean: clean
+	$(RM) $(NAME)
+	$(MAKE) -C $(LIBFT_DIR) fclean
+
+re: fclean
+	$(MAKE) all
+
+.PHONY: all clean fclean re

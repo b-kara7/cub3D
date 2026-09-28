@@ -3,11 +3,12 @@
 int	main(int argc, char **argv)
 {
 	t_project	data;
+	int			ret;
 
 	if (check_args(argc, argv))
 		return (1);
 	init_project(&data);
-	if (parse_file(&data, argv[1]))
-		return (1);
-	return (0);
+	ret = parse_file(&data, argv[1]);
+	clear_parser(&data);
+	return (ret);
 }
