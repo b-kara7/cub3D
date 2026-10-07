@@ -76,6 +76,12 @@ static int	read_lines(t_project *data, int fd)
 	}
 	if (map_started == READ_CONFIG)
 		return (report_error("Map is missing."));
+	if (pad_map(&data->plan))
+		return (report_error("Could not pad map."));
+	if (check_player_count(&data->plan))
+		return (1);
+	if (check_map_closed(data))
+		return (1);
 	return (0);
 }
 
@@ -88,10 +94,7 @@ int	parse_file(t_project *data, char *filename)
 		return (report_error("Missing project or filename."));
 	fd = open(filename, O_RDONLY);
 	if (fd < 0)
-	{
-		write(2, "Error\nCould not open map file.\n", 30);
-		return (1);
-	}
+		return (report_error("Could not open map file."));
 	ret = read_lines(data, fd);
 	close(fd);
 	return (ret);

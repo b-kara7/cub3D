@@ -115,6 +115,10 @@ int		parse_file(t_project *data, char *filename);
 int		store_map_line(t_project *data, char *line);
 void	clear_parser(t_project *data);
 int	report_error(char *message);
+int	pad_map(t_plan *plan);
+int	check_player_count(t_plan *plan);
+int	find_player_pos(t_plan *plan, int *y_out, int *x_out);
+int	check_map_closed(t_project *data);
 
 
 #endif

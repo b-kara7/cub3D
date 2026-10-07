@@ -18,8 +18,11 @@ SRCS = main.c \
 	src/parser/parse_map_store.c \
 	src/parser/parse_clear.c \
 	src/parser/parse_error.c \
+	src/parser/parse_map_player.c \
+	src/parser/parse_flood_fill.c \
 	gnl/get_next_line.c \
 	gnl/get_next_line_utils.c 
+
 
 OBJS = $(SRCS:.c=.o)
 DEPS = $(OBJS:.o=.d)

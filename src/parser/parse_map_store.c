@@ -48,3 +48,42 @@ int	store_map_line(t_project *data, char *line)
 		data->plan.width = (int)len;
 	return (0);
 }
+static char	*build_padded_row(char *old_row, int target_width)
+{
+	char	*new_row;
+	int		i;
+
+	new_row = malloc(sizeof(char) * (target_width + 1));
+	if (!new_row)
+		return (NULL);
+	i = 0;
+	while (old_row && old_row[i])
+	{
+		new_row[i] = old_row[i];
+		i++;
+	}
+	while (i < target_width)
+		new_row[i++] = ' ';
+	new_row[target_width] = '\0';
+	return (new_row);
+}
+
+int	pad_map(t_plan *plan)
+{
+	char	*padded;
+	int		y;
+
+	if (!plan || !plan->map)
+		return (1);
+	y = 0;
+	while (y < plan->height)
+	{
+		padded = build_padded_row(plan->map[y], plan->width);
+		if (!padded)
+			return (1);
+		free(plan->map[y]);
+		plan->map[y] = padded;
+		y++;
+	}
+	return (0);
+}
