@@ -9,10 +9,14 @@ int	main(int argc, char **argv)
 		return (1);
 	init_project(&data);
 	ret = parse_file(&data, argv[1]);
-	if (ret == 0) 
+	if (ret == 0 && validate_textures(&data) == 0)
 	{
-		// execute burada mlx_init / render_loop / mlx_loop çağıracak
+		/* Her şey geçerli, motoru başlatıyoruz! */
+		start_game(&data);
 	}
+	else
+		ret = 1;
+	
 	clear_parser(&data);
 	return (ret);
 }

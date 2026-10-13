@@ -20,6 +20,7 @@ SRCS = main.c \
 	src/parser/parse_error.c \
 	src/parser/parse_map_player.c \
 	src/parser/parse_flood_fill.c \
+	src/parser/parse_mlx_setup.c \
 	gnl/get_next_line.c \
 	gnl/get_next_line_utils.c 
 

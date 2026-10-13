@@ -12,7 +12,7 @@
 # include <string.h>
 # include <math.h>
 # include "libft.h"
-/* # include "mlx.h" */
+# include "mlx.h"
 
 
 
@@ -119,6 +119,10 @@ int	pad_map(t_plan *plan);
 int	check_player_count(t_plan *plan);
 int	find_player_pos(t_plan *plan, int *y_out, int *x_out);
 int	check_map_closed(t_project *data);
-
+int	free_gnl_rest(int fd, int ret_val); 
+int		close_window(t_project *data);
+int		key_press(int keycode, t_project *data);
+void	start_game(t_project *data);
+int	validate_textures(t_project *data);
 
 #endif

@@ -71,14 +71,12 @@ static int	read_lines(t_project *data, int fd)
 		ret = handle_line(data, line, &map_started);
 		free(line);
 		if (ret != 0)
-			return (ret);
+			return (free_gnl_rest(fd, ret)); // Dışarıdan çağırıyoruz
 		line = get_next_line(fd);
 	}
 	if (map_started == READ_CONFIG)
 		return (report_error("Map is missing."));
-	if (pad_map(&data->plan))
-		return (report_error("Could not pad map."));
-	if (check_player_count(&data->plan))
+	if (pad_map(&data->plan) || check_player_count(&data->plan))
 		return (1);
 	if (check_map_closed(data))
 		return (1);
