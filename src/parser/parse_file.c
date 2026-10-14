@@ -78,7 +78,7 @@ static int	read_lines(t_project *data, int fd)
 		return (1);
 	if (check_map_closed(data))
 		return (1);
-	return (0);
+	return (init_player(data));
 }
 
 int	parse_file(t_project *data, char *filename)

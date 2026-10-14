@@ -4,6 +4,7 @@
 # define READ_CONFIG 0
 # define READ_MAP 1
 # define MAP_FINISHED 2
+# define CAMERA_PLANE_LENGTH 0.66
 
 # include <stdlib.h>
 # include <unistd.h>
@@ -29,7 +30,7 @@ typedef struct s_plan
 
 typedef struct s_actor
 {
-	double	location_x; // oyuncunun yönü
+	double	location_x; // oyuncunun konumu
 	double	location_y;
 	double	look_x; // Bakış yönü vektörünün bileşenleri; açı değeri değil.
 	double	look_y;
@@ -118,6 +119,8 @@ int	report_error(char *message);
 int	pad_map(t_plan *plan);
 int	check_player_count(t_plan *plan);
 int	find_player_pos(t_plan *plan, int *y_out, int *x_out);
+int	init_player(t_project *data);
+void	set_player_direction(t_actor *actor, char direction);
 int	check_map_closed(t_project *data);
 int	free_gnl_rest(int fd, int ret_val); 
 int		close_window(t_project *data);

@@ -40,3 +40,19 @@ void	init_project(t_project *data)
 	init_actor(&data->actor);
 	init_gfx(&data->gfx);
 }
+
+void	set_player_direction(t_actor *actor, char direction)
+{
+	actor->look_x = 0;
+	actor->look_y = 0;
+	if (direction == 'N')
+		actor->look_y = -1;
+	else if (direction == 'S')
+		actor->look_y = 1;
+	else if (direction == 'E')
+		actor->look_x = 1;
+	else if (direction == 'W')
+		actor->look_x = -1;
+	actor->camera_plane_x = -actor->look_y * CAMERA_PLANE_LENGTH;
+	actor->camera_plane_y = actor->look_x * CAMERA_PLANE_LENGTH;
+}
