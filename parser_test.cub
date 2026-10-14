@@ -1,0 +1,11 @@
+NO ./north.xpm
+SO ./south.xpm
+WE ./west.xpm
+EA ./east.xpm
+F 220,100,0
+C 0,100,200
+
+11111
+1N001
+10001
+11111
