@@ -62,8 +62,6 @@ static int	read_lines(t_project *data, int fd)
 	int		map_started;
 	int		ret;
 
-	if (!data || fd < 0)
-		return (report_error("Invalid file reader data."));
 	map_started = READ_CONFIG;
 	line = get_next_line(fd);
 	while (line)
