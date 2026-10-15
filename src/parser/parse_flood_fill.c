@@ -1,82 +1,35 @@
 #include "cub3d.h"
 
-static void	free_grid(char **grid)
+static int	cell_is_open(t_plan *plan, int y, int x)
 {
-	int	i;
-
-	if (!grid)
-		return ;
-	i = 0;
-	while (grid[i])
-	{
-		free(grid[i]);
-		i++;
-	}
-	free(grid);
-}
-
-static char	**duplicate_grid(t_plan *plan)
-{
-	char	**copy;
-	int		i;
-
-	copy = calloc(plan->height + 1, sizeof(char *));
-	if (!copy)
-		return (NULL);
-	i = 0;
-	while (i < plan->height)
-	{
-		copy[i] = ft_strdup(plan->map[i]);
-		if (!copy[i])
-		{
-			free_grid(copy);
-			return (NULL);
-		}
-		i++;
-	}
-	return (copy);
-}
-
-static int	is_within_bounds(t_plan *plan, int y, int x)
-{
-	return (y >= 0 && y < plan->height && x >= 0 && x < plan->width);
-}
-
-static int	flood_fill(char **grid, t_plan *plan, int y, int x)
-{
-	if (!is_within_bounds(plan, y, x))
+	if (y == 0 || x == 0 || y == plan->height - 1
+		|| x == plan->width - 1)
 		return (1);
-	if (grid[y][x] == ' ')
-		return (1);
-	if (grid[y][x] == '1' || grid[y][x] == 'X')
-		return (0);
-	grid[y][x] = 'X';
-	if (flood_fill(grid, plan, y + 1, x))
-		return (1);
-	if (flood_fill(grid, plan, y - 1, x))
-		return (1);
-	if (flood_fill(grid, plan, y, x + 1))
-		return (1);
-	if (flood_fill(grid, plan, y, x - 1))
+	if (plan->map[y - 1][x] == ' ' || plan->map[y + 1][x] == ' '
+		|| plan->map[y][x - 1] == ' ' || plan->map[y][x + 1] == ' ')
 		return (1);
 	return (0);
 }
 
 int	check_map_closed(t_project *data)
 {
-	char	**grid;
-	int		y;
-	int		x;
-	int		leak;
+	int	y;
+	int	x;
 
-	if (find_player_pos(&data->plan, &y, &x))
-		return (1);
-	grid = duplicate_grid(&data->plan);
-	if (!grid)
-		return (report_error("Could not check map closure."));
-	leak = flood_fill(grid, &data->plan, y, x);
-	free_grid(grid);
-	if (leak)
-		return (report_error("Map is not closed."));
+	if (!data || !data->plan.map)
+		return (report_error("Missing map for closure check."));
+	y = 0;
+	while (y < data->plan.height)
+	{
+		x = 0;
+		while (x < data->plan.width)
+		{
+			if (ft_strchr("0NSEW", data->plan.map[y][x])
+				&& cell_is_open(&data->plan, y, x))
+				return (report_error("Map is not closed."));
+			x++;
+		}
+		y++;
+	}
 	return (0);
 }
