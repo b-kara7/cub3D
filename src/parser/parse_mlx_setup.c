@@ -2,9 +2,8 @@
 
 int	close_window(t_project *data)
 {
+	clear_graphics(data);
 	clear_parser(data);
-	if (data->gfx.win)
-		mlx_destroy_window(data->gfx.mlx, data->gfx.win);
 	exit(0);
 	return (0);
 }
@@ -21,6 +20,8 @@ static int	init_window(t_project *data)
 	data->gfx.mlx = mlx_init();
 	if (!data->gfx.mlx)
 		return (report_error("MLX initialization failed."));
+	if (validate_textures(data))
+		return (1);
 	data->gfx.win = mlx_new_window(data->gfx.mlx, 800, 600, "cub3D");
 	if (!data->gfx.win)
 		return (report_error("Window creation failed."));
@@ -31,6 +32,7 @@ void	start_game(t_project *data)
 {
 	if (init_window(data))
 	{
+		clear_graphics(data);
 		clear_parser(data);
 		exit(1);
 	}

@@ -22,6 +22,7 @@ int	main(int argc, char **argv)
 	else
 		ret = 1;
 	
+	clear_graphics(&data);
 	clear_parser(&data);
 	return (ret);
 }

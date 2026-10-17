@@ -7,6 +7,10 @@ CPPFLAGS = -I. -Iincludes -Ilibft -Ignl -Imlx
 LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
 
+MLX_DIR = mlx
+MLX_LIB = $(MLX_DIR)/libmlx.a
+MLX_FLAGS = -L$(MLX_DIR) -lmlx -framework OpenGL -framework AppKit
+
 SRCS = main.c \
 	src/parser/init_project.c \
 	src/parser/texture_start.c \
@@ -21,6 +25,8 @@ SRCS = main.c \
 	src/parser/parse_map_player.c \
 	src/parser/parse_flood_fill.c \
 	src/parser/parse_mlx_setup.c \
+	src/parser/parse_mlx_clear.c \
+	src/parser/parse_textures.c \
 	gnl/get_next_line.c \
 	gnl/get_next_line_utils.c 
 
@@ -38,10 +44,6 @@ $(MLX_LIB):
 	
 $(LIBFT): FORCE
 	$(MAKE) -C $(LIBFT_DIR)
-
-MLX_DIR = mlx
-MLX_LIB = $(MLX_DIR)/libmlx.a
-MLX_FLAGS = -L$(MLX_DIR) -lmlx -framework OpenGL -framework AppKit
 
 %.o: %.c
 	$(CC) $(CPPFLAGS) $(CFLAGS) -MMD -MP -c $< -o $@

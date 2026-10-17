@@ -63,22 +63,20 @@ static int	read_lines(t_project *data, int fd)
 	int		ret;
 
 	map_started = READ_CONFIG;
-	line = get_next_line(fd);
-	while (line)
+	ret = get_next_line_status(fd, &line);
+	while (ret == 1)
 	{
 		ret = handle_line(data, line, &map_started);
 		free(line);
 		if (ret != 0)
-			return (free_gnl_rest(fd, ret)); // Dışarıdan çağırıyoruz
-		line = get_next_line(fd);
+			return (get_next_line_reset(), ret);
+		ret = get_next_line_status(fd, &line);
 	}
+	if (ret == -1)
+		return (report_error("Could not read map file or allocate a line."));
 	if (map_started == READ_CONFIG)
 		return (report_error("Map is missing."));
-	if (pad_map(&data->plan) || check_player_count(&data->plan))
-		return (1);
-	if (check_map_closed(data))
-		return (1);
-	return (init_player(data));
+	return (0);
 }
 
 int	parse_file(t_project *data, char *filename)
@@ -88,10 +86,17 @@ int	parse_file(t_project *data, char *filename)
 
 	if (!data || !filename)
 		return (report_error("Missing project or filename."));
+	get_next_line_reset();
 	fd = open(filename, O_RDONLY);
 	if (fd < 0)
 		return (report_error("Could not open map file."));
 	ret = read_lines(data, fd);
 	close(fd);
-	return (ret);
+	if (ret)
+		return (ret);
+	if (pad_map(&data->plan) || check_player_count(&data->plan))
+		return (1);
+	if (check_map_closed(data) || init_player(data))
+		return (1);
+	return (check_texture_files(data));
 }

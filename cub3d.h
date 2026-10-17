@@ -122,10 +122,11 @@ int	find_player_pos(t_plan *plan, int *y_out, int *x_out);
 int	init_player(t_project *data);
 void	set_player_direction(t_actor *actor, char direction);
 int	check_map_closed(t_project *data);
-int	free_gnl_rest(int fd, int ret_val); 
 int		close_window(t_project *data);
 int		key_press(int keycode, t_project *data);
 void	start_game(t_project *data);
 int	validate_textures(t_project *data);
+int	check_texture_files(t_project *data);
+void	clear_graphics(t_project *data);
 
 #endif

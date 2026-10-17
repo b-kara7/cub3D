@@ -80,7 +80,7 @@ int	pad_map(t_plan *plan)
 	{
 		padded = build_padded_row(plan->map[y], plan->width);
 		if (!padded)
-			return (1);
+			return (report_error("Could not allocate padded map."));
 		free(plan->map[y]);
 		plan->map[y] = padded;
 		y++;
