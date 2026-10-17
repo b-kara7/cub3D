@@ -23,7 +23,7 @@ SRCS = main.c \
 	src/parser/parse_clear.c \
 	src/parser/parse_error.c \
 	src/parser/parse_map_player.c \
-	src/parser/parse_flood_fill.c \
+	src/parser/parse_map_closed.c \
 	src/parser/parse_mlx_setup.c \
 	src/parser/parse_mlx_clear.c \
 	src/parser/parse_textures.c \
