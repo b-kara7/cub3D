@@ -129,4 +129,5 @@ int	validate_textures(t_project *data);
 int	check_texture_files(t_project *data);
 void	clear_graphics(t_project *data);
 
+
 #endif
