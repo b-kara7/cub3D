@@ -1,8 +1,0 @@
-/* XPM */
-static char *tile[] = {
-"2 2 2 1",
-"a c #FFFFFF",
-"b c #444444",
-"ab",
-"ba"
-};
