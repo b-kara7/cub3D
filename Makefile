@@ -1,7 +1,7 @@
 NAME = cub3D
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -std=c99
 CPPFLAGS = -I. -Iincludes -Ilibft -Ignl -Imlx
 
 LIBFT_DIR = libft
@@ -9,7 +9,7 @@ LIBFT = $(LIBFT_DIR)/libft.a
 
 MLX_DIR = mlx
 MLX_LIB = $(MLX_DIR)/libmlx.a
-MLX_FLAGS = -L$(MLX_DIR) -lmlx -framework OpenGL -framework AppKit
+MLX_FLAGS = -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
 
 SRCS = main.c \
 	src/parser/init_project.c \
@@ -51,6 +51,7 @@ $(LIBFT): FORCE
 clean:
 	$(RM) $(OBJS) $(DEPS)
 	$(MAKE) -C $(LIBFT_DIR) clean
+	$(MAKE) -C $(MLX_DIR) clean
 
 fclean: clean
 	$(RM) $(NAME)

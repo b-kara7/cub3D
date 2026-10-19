@@ -1,4 +1,6 @@
 #include "cub3d.h"
+#include <X11/keysym.h>
+#include <X11/X.h>
 
 int	close_window(t_project *data)
 {
@@ -10,7 +12,7 @@ int	close_window(t_project *data)
 
 int	key_press(int keycode, t_project *data)
 {
-	if (keycode == 53)
+	if (keycode == XK_Escape)
 		close_window(data);
 	return (0);
 }
@@ -36,7 +38,7 @@ void	start_game(t_project *data)
 		clear_parser(data);
 		exit(1);
 	}
-	mlx_hook(data->gfx.win, 2, 1L << 0, key_press, data);
-	mlx_hook(data->gfx.win, 17, 1L << 2, close_window, data);
+	mlx_hook(data->gfx.win, KeyPress, KeyPressMask, key_press, data);
+	mlx_hook(data->gfx.win, DestroyNotify, NoEventMask, close_window, data);
 	mlx_loop(data->gfx.mlx);
 }
