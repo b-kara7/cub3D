@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sdadak <sdadak@student.42istanbul.com      +#+  +:+       +#+        */
+/*   By: betul <betul@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/02 09:26:40 by sdadak            #+#    #+#             */
-/*   Updated: 2025/08/02 09:27:07 by sdadak           ###   ########.fr       */
+/*   Updated: 2026/10/19 13:06:44 by betul            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,11 +99,13 @@ char	*ft_strdup(const char *s)
 	size_t	len;
 	size_t	i;
 
+	if (!s)
+		return (NULL);
 	len = ft_strlen(s);
 	ptr = malloc(len + 1);
-	i = 0;
-	if (!s || !ptr)
+	if (!ptr)
 		return (NULL);
+	i = 0;
 	while (i < len)
 	{
 		ptr[i] = s[i];
