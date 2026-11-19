@@ -28,7 +28,8 @@ SRCS = main.c \
 	src/parser/parse_mlx_clear.c \
 	src/parser/parse_textures.c \
 	gnl/get_next_line.c \
-	gnl/get_next_line_utils.c 
+	gnl/get_next_line_utils.c \
+	src/render/render.c \
 
 
 OBJS = $(SRCS:.c=.o)

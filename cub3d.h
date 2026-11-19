@@ -5,6 +5,8 @@
 # define READ_MAP 1
 # define MAP_FINISHED 2
 # define CAMERA_PLANE_LENGTH 0.66
+# define SCREEN_WIDTH 800
+# define SCREEN_HEIGHT 600
 
 # include <stdlib.h>
 # include <unistd.h>
@@ -128,6 +130,9 @@ void	start_game(t_project *data);
 int	validate_textures(t_project *data);
 int	check_texture_files(t_project *data);
 void	clear_graphics(t_project *data);
+
+void	pixel_put(t_gfx *gfx, int x, int y, int color);
+int		render_frame(t_project *data);
 
 
 #endif

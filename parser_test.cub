@@ -1,9 +1,9 @@
-NO ./north.xpm
-SO ./south.xpm
-WE ./west.xpm
-EA ./east.xpm
-F 220,100,0
-C 0,100,200
+NO ./textures/wall.xpm
+SO ./textures/wall2.xpm
+WE ./textures/wall3.xpm
+EA ./textures/wall4.xpm
+F 220,100,250
+C 40,180,200
 
 11111
 1N001
