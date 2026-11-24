@@ -8,6 +8,22 @@
 # define SCREEN_WIDTH 800
 # define SCREEN_HEIGHT 600
 
+/* Hız Ayarları */
+# define MOVE_SPEED 0.05
+# define ROT_SPEED 0.03
+/* Klavye Tuş Kodları */
+# define KEY_ESC 65307
+# define KEY_W 119
+# define KEY_A 97
+# define KEY_S 115
+# define KEY_D 100
+# define KEY_LEFT 65361
+# define KEY_RIGHT 65363
+/* MLX / X11 Olay Kodları (Harici header kullanmamak için) */
+# define ON_KEYDOWN 2
+# define ON_KEYUP 3
+# define ON_DESTROY 17
+
 # include <stdlib.h>
 # include <unistd.h>
 # include <fcntl.h>
@@ -100,7 +116,18 @@ typedef struct s_project
 	t_actor	actor;  /* Oyuncunun konumu, yönü ve kamera düzlemi */
 	t_gfx	gfx;    /* Renkler, texture'lar ve MLX kaynakları */
 	t_ray	ray;    /* İşlenen ışının hesapları */
+	t_keys	keys;
 }	t_project;
+
+typedef struct s_keys
+{
+	int	w;
+	int	s;
+	int	a;
+	int	d;
+	int	left;
+	int	right;
+}	t_keys;
 
 
 void	texture_start(t_texture *texture);
@@ -135,6 +162,9 @@ void	pixel_put(t_gfx *gfx, int x, int y, int color);
 int		render_frame(t_project *data);
 void	raycast(t_project *data);
 void	draw_wall(t_project *data, int x);
+void	handle_movement(t_project *data);
+int		key_press(int keycode, t_project *data);
+int		key_release(int keycode, t_project *data);
 
 
 #endif
