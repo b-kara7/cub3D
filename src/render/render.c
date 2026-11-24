@@ -47,6 +47,7 @@ int render_frame(t_project *data)
 {
     draw_floor_ceiling(data);
     // Isın Izleme Gelecek
+    raycast(data);
     mlx_put_image_to_window(data->gfx.mlx, data->gfx.win, data->gfx.img, 0, 0);
     return (0);
 }

@@ -133,6 +133,8 @@ void	clear_graphics(t_project *data);
 
 void	pixel_put(t_gfx *gfx, int x, int y, int color);
 int		render_frame(t_project *data);
+void	raycast(t_project *data);
+void	draw_wall(t_project *data, int x);
 
 
 #endif
