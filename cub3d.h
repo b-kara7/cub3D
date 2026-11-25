@@ -108,6 +108,16 @@ typedef struct s_ray
 	int		draw_bottom;    /* Duvar sütununun ekrandaki alt sınırı */
 }	t_ray;
 
+typedef struct s_keys
+{
+	int	w;
+	int	s;
+	int	a;
+	int	d;
+	int	left;
+	int	right;
+}	t_keys;
+
 /* Projenin ana verileri */
 
 typedef struct s_project
@@ -118,16 +128,6 @@ typedef struct s_project
 	t_ray	ray;    /* İşlenen ışının hesapları */
 	t_keys	keys;
 }	t_project;
-
-typedef struct s_keys
-{
-	int	w;
-	int	s;
-	int	a;
-	int	d;
-	int	left;
-	int	right;
-}	t_keys;
 
 
 void	texture_start(t_texture *texture);

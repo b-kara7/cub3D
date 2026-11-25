@@ -1,6 +1,6 @@
 NAME		= cub3D
 CC			= cc
-CFLAGS		= -Wall -Wextra -Werror
+CFLAGS		= -Wall -Wextra -Werror -std=c99
 INCLUDES	= -I. -Ilibft -Ignl -Imlx
 LIBFT_DIR	= libft
 LIBFT		= $(LIBFT_DIR)/libft.a
@@ -28,7 +28,9 @@ SRCS		= main.c \
 			  gnl/get_next_line_utils.c \
 			  src/render/render.c \
 			  src/render/raycast.c \
-			  src/render/draw_wall.c
+			  src/render/draw_wall.c \
+			  src/render/movement.c \
+
 
 OBJS		= $(SRCS:.c=.o)
 

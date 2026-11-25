@@ -39,6 +39,7 @@ void	init_project(t_project *data)
 	init_plan(&data->plan);
 	init_actor(&data->actor);
 	init_gfx(&data->gfx);
+	ft_bzero(&data->keys, sizeof(t_keys));
 }
 
 void	set_player_direction(t_actor *actor, char direction)
