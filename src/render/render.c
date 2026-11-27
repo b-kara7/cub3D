@@ -12,8 +12,6 @@
 
 #include "cub3d.h"
 
-#include "cub3d.h"
-
 void	pixel_put(t_gfx *gfx, int x, int y, int color)
 {
 	char	*dst;

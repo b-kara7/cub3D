@@ -12,8 +12,6 @@
 
 #include "cub3d.h"
 
-#include "cub3d.h"
-
 static void	init_ray(t_project *data, int x)
 {
 	double	cam_x;

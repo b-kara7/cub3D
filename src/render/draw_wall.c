@@ -12,8 +12,6 @@
 
 #include "cub3d.h"
 
-#include "cub3d.h"
-
 static void	calc_wall_limits(t_project *data, int line_h)
 {
 	data->ray.draw_top = -line_h / 2 + SCREEN_HEIGHT / 2;
