@@ -10,10 +10,8 @@ static void	clear_texture_image(t_gfx *gfx, t_texture *texture)
 
 static void	clear_mlx_context(t_gfx *gfx)
 {
-#ifdef __linux__
 	if (gfx->mlx)
 		mlx_destroy_display(gfx->mlx);
-#endif
 	free(gfx->mlx);
 	gfx->mlx = NULL;
 }
