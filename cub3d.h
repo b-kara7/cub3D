@@ -9,8 +9,8 @@
 # define SCREEN_HEIGHT 600
 
 /* Hız Ayarları */
-# define MOVE_SPEED 0.05
-# define ROT_SPEED 0.03
+# define MOVE_SPEED 0.01
+# define ROT_SPEED 0.01
 /* Klavye Tuş Kodları */
 # define KEY_ESC 65307
 # define KEY_W 119
@@ -19,7 +19,6 @@
 # define KEY_D 100
 # define KEY_LEFT 65361
 # define KEY_RIGHT 65363
-/* MLX / X11 Olay Kodları (Harici header kullanmamak için) */
 # define ON_KEYDOWN 2
 # define ON_KEYUP 3
 # define ON_DESTROY 17
@@ -158,13 +157,20 @@ int	validate_textures(t_project *data);
 int	check_texture_files(t_project *data);
 void	clear_graphics(t_project *data);
 
-void	pixel_put(t_gfx *gfx, int x, int y, int color);
-int		render_frame(t_project *data);
-void	raycast(t_project *data);
-void	draw_wall(t_project *data, int x);
-void	handle_movement(t_project *data);
-int		key_press(int keycode, t_project *data);
-int		key_release(int keycode, t_project *data);
+void		pixel_put(t_gfx *gfx, int x, int y, int color);
+int			render_frame(t_project *data);
+void		render_background(t_project *data);
+void		raycast(t_project *data);
+void		set_ray_steps(t_project *data);
+void		execute_dda(t_project *data);
+void		draw_wall(t_project *data, int x);
+t_texture	*get_wall_texture(t_project *data);
+int			calc_tex_col(t_project *data, t_texture *tex);
+void		handle_movement(t_project *data);
+void		move_player(t_project *data, double delta_x, double delta_y);
+void		rotate_player(t_project *data, double angle);
+int			key_press(int keycode, t_project *data);
+int			key_release(int keycode, t_project *data);
 
 
 #endif

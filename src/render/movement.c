@@ -12,39 +12,38 @@
 
 #include "cub3d.h"
 
-/* 1. Oyuncunun yeni konumunu kontrol eder, duvara çarpmıyorsa yürütür */
-static void	move_player(t_project *data, double move_x, double move_y)
+static void	move_axis_x(t_project *data, double delta_x)
 {
-	double	new_x;
-	double	new_y;
+	double	margin;
 
-	new_x = data->actor.location_x + move_x;
-	new_y = data->actor.location_y + move_y;
-	if (data->plan.map[(int)data->actor.location_y][(int)new_x] != '1')
-		data->actor.location_x = new_x;
-	if (data->plan.map[(int)new_y][(int)data->actor.location_x] != '1')
-		data->actor.location_y = new_y;
+	if (delta_x > 0)
+		margin = 0.2;
+	else
+		margin = -0.2;
+	if (data->plan.map[(int)data->actor.location_y]
+		[(int)(data->actor.location_x + delta_x + margin)] != '1')
+		data->actor.location_x += delta_x;
 }
 
-/* 2. Bakış yönünü ve kamera düzlemini 2D rotasyonla döndürür */
-static void	rotate_player(t_project *data, double angle)
+static void	move_axis_y(t_project *data, double delta_y)
 {
-	double	old_look_x;
-	double	old_plane_x;
+	double	margin;
 
-	old_look_x = data->actor.look_x;
-	data->actor.look_x = data->actor.look_x * cos(angle)
-		- data->actor.look_y * sin(angle);
-	data->actor.look_y = old_look_x * sin(angle)
-		+ data->actor.look_y * cos(angle);
-	old_plane_x = data->actor.camera_plane_x;
-	data->actor.camera_plane_x = data->actor.camera_plane_x * cos(angle)
-		- data->actor.camera_plane_y * sin(angle);
-	data->actor.camera_plane_y = old_plane_x * sin(angle)
-		+ data->actor.camera_plane_y * cos(angle);
+	if (delta_y > 0)
+		margin = 0.2;
+	else
+		margin = -0.2;
+	if (data->plan.map[(int)(data->actor.location_y + delta_y + margin)]
+		[(int)data->actor.location_x] != '1')
+		data->actor.location_y += delta_y;
 }
 
-/* 3. Basılı olan tüm tuşlara göre hareketi ve dönüşü uygular */
+void	move_player(t_project *data, double delta_x, double delta_y)
+{
+	move_axis_x(data, delta_x);
+	move_axis_y(data, delta_y);
+}
+
 void	handle_movement(t_project *data)
 {
 	if (data->keys.w)
@@ -63,42 +62,4 @@ void	handle_movement(t_project *data)
 		rotate_player(data, -ROT_SPEED);
 	if (data->keys.right)
 		rotate_player(data, ROT_SPEED);
-}
-
-/* 4. Tuşa basıldığında ilgili tuş bayrağını 1 yapar */
-int	key_press(int keycode, t_project *data)
-{
-	if (keycode == KEY_ESC)
-		close_window(data);
-	if (keycode == KEY_W)
-		data->keys.w = 1;
-	if (keycode == KEY_S)
-		data->keys.s = 1;
-	if (keycode == KEY_A)
-		data->keys.a = 1;
-	if (keycode == KEY_D)
-		data->keys.d = 1;
-	if (keycode == KEY_LEFT)
-		data->keys.left = 1;
-	if (keycode == KEY_RIGHT)
-		data->keys.right = 1;
-	return (0);
-}
-
-/* 5. Tuş bırakıldığında ilgili tuş bayrağını 0 yapar */
-int	key_release(int keycode, t_project *data)
-{
-	if (keycode == KEY_W)
-		data->keys.w = 0;
-	if (keycode == KEY_S)
-		data->keys.s = 0;
-	if (keycode == KEY_A)
-		data->keys.a = 0;
-	if (keycode == KEY_D)
-		data->keys.d = 0;
-	if (keycode == KEY_LEFT)
-		data->keys.left = 0;
-	if (keycode == KEY_RIGHT)
-		data->keys.right = 0;
-	return (0);
 }

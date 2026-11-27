@@ -27,10 +27,13 @@ SRCS		= main.c \
 			  gnl/get_next_line.c \
 			  gnl/get_next_line_utils.c \
 			  src/render/render.c \
+			  src/render/background.c \
 			  src/render/raycast.c \
+			  src/render/dda.c \
 			  src/render/draw_wall.c \
+			  src/render/texture.c \
 			  src/render/movement.c \
-
+			  src/render/input.c \
 
 OBJS		= $(SRCS:.c=.o)
 
