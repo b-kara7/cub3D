@@ -7,13 +7,14 @@ static int	has_cub_extension(char *filename)
 	if (!filename)
 		return (0);
 	len = ft_strlen(filename);
-	if (len < 4)
+	if (len <= 4)
+		return (0);
+	if (filename[len - 5] == '/')
 		return (0);
 	if (ft_strncmp(filename + len - 4, ".cub", 4) != 0)
 		return (0);
 	return (1);
 }
-
 int	check_args(int argc, char **argv)
 {
 	if (argc != 2)
