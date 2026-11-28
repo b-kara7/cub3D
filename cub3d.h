@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sdadak <sdadak@student.42istanbul.com.tr>  +#+  +:+       +#+        */
+/*   By: betul <betul@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 17:31:32 by sdadak            #+#    #+#             */
-/*   Updated: 2026/11/28 17:31:38 by sdadak           ###   ########.fr       */
+/*   Updated: 2026/11/28 17:59:33 by betul            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -167,5 +167,9 @@ void		move_player(t_project *data, double delta_x, double delta_y);
 void		rotate_player(t_project *data, double angle);
 int			key_press(int keycode, t_project *data);
 int			key_release(int keycode, t_project *data);
+void	set_player_direction(t_actor *actor, char direction);
+int		check_map_closed(t_project *data);
+int		check_step_plan(t_project *data);
+int		close_window(t_project *data);
 
 #endif

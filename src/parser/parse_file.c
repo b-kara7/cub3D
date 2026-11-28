@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_file.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkara <bkara@student.42istanbul.com.tr>    +#+  +:+       +#+        */
+/*   By: betul <betul@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:37:28 by bkara             #+#    #+#             */
-/*   Updated: 2026/11/28 14:37:31 by bkara            ###   ########.fr       */
+/*   Updated: 2026/11/28 18:00:22 by betul            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,7 @@ int	parse_file(t_project *data, char *filename)
 		return (ret);
 	if (pad_map(&data->plan) || check_player_count(&data->plan))
 		return (1);
-	if (check_map_closed(data) || init_player(data))
+	if (check_map_closed(data) || check_step_plan(data) || init_player(data))
 		return (1);
 	return (check_texture_files(data));
 }
