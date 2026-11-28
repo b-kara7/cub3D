@@ -6,7 +6,7 @@
 /*   By: bkara <bkara@student.42istanbul.com.tr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:36:50 by bkara             #+#    #+#             */
-/*   Updated: 2026/11/28 14:36:52 by bkara            ###   ########.fr       */
+/*   Updated: 2026/11/28 17:35:09 by sdadak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ static int	has_cub_extension(char *filename)
 		return (0);
 	return (1);
 }
+
 int	check_args(int argc, char **argv)
 {
 	if (argc != 2)

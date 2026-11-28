@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cub3d.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sdadak <sdadak@student.42istanbul.com.tr>  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/28 17:31:32 by sdadak            #+#    #+#             */
+/*   Updated: 2026/11/28 17:31:38 by sdadak           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef CUB3D_H
 # define CUB3D_H
 
@@ -27,16 +39,17 @@
 # include <stdio.h>
 # include <string.h>
 # include <math.h>
+# include <limits.h>
 # include "libft.h"
 # include "mlx.h"
 
-
 typedef struct s_plan
 {
-    char    **map;
-    int     width;
-    int     height;
-}   t_plan;
+	char	**map;
+	int		width;
+	int		height;
+}	t_plan;
+
 typedef struct s_actor
 {
 	double	location_x;
@@ -113,34 +126,33 @@ typedef struct s_project
 	t_keys	keys;
 }	t_project;
 
-
-void	texture_start(t_texture *texture);
-int	parse_file(t_project *data, char *filename);
-int	parse_config_line(t_project *data, char *line);
-int	store_map_line(t_project *data, char *line);
-int	config_matches(char *line, char *name);
-int	config_complete(t_project *data);
-int	is_map_row(char *line);
-int		check_args(int argc, char **argv);
-void	init_project(t_project *data);
-int		parse_color_value(char *value, int *out);
-int		check_args(int argc, char **argv);
-int		parse_file(t_project *data, char *filename);
-int		store_map_line(t_project *data, char *line);
-void	clear_parser(t_project *data);
-int	report_error(char *message);
-int	pad_map(t_plan *plan);
-int	check_player_count(t_plan *plan);
-int	find_player_pos(t_plan *plan, int *y_out, int *x_out);
-int	init_player(t_project *data);
-void	set_player_direction(t_actor *actor, char direction);
-int	check_map_closed(t_project *data);
-int		close_window(t_project *data);
-int		key_press(int keycode, t_project *data);
-void	start_game(t_project *data);
-int	validate_textures(t_project *data);
-int	check_texture_files(t_project *data);
-void	clear_graphics(t_project *data);
+void		texture_start(t_texture *texture);
+int			parse_file(t_project *data, char *filename);
+int			parse_config_line(t_project *data, char *line);
+int			store_map_line(t_project *data, char *line);
+int			config_matches(char *line, char *name);
+int			config_complete(t_project *data);
+int			is_map_row(char *line);
+int			check_args(int argc, char **argv);
+void		init_project(t_project *data);
+int			parse_color_value(char *value, int *out);
+int			check_args(int argc, char **argv);
+int			parse_file(t_project *data, char *filename);
+int			store_map_line(t_project *data, char *line);
+void		clear_parser(t_project *data);
+int			report_error(char *message);
+int			pad_map(t_plan *plan);
+int			check_player_count(t_plan *plan);
+int			find_player_pos(t_plan *plan, int *y_out, int *x_out);
+int			init_player(t_project *data);
+void		set_player_direction(t_actor *actor, char direction);
+int			check_map_closed(t_project *data);
+int			close_window(t_project *data);
+int			key_press(int keycode, t_project *data);
+void		start_game(t_project *data);
+int			validate_textures(t_project *data);
+int			check_texture_files(t_project *data);
+void		clear_graphics(t_project *data);
 void		pixel_put(t_gfx *gfx, int x, int y, int color);
 int			render_frame(t_project *data);
 void		render_background(t_project *data);

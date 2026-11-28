@@ -6,7 +6,7 @@
 /*   By: sdadak <sdadak@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 19:35:01 by sdadak            #+#    #+#             */
-/*   Updated: 2026/11/24 19:35:01 by sdadak           ###   ########.fr       */
+/*   Updated: 2026/11/28 17:47:47 by sdadak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,8 +38,8 @@ static void	draw_wall_stripe(t_project *data, int x, t_texture *tex, int line_h)
 		if (tex_y >= 0 && tex_y < tex->height_y
 			&& tex_x >= 0 && tex_x < tex->width_x)
 		{
-			color = *(unsigned int *)(tex->pixel_data
-					+ (tex_y * tex->line_bytes + tex_x * (tex->pixel_bits / 8)));
+			color = *(unsigned int *)(tex->pixel_data + (tex_y * tex->line_bytes
+						+ tex_x * (tex->pixel_bits / 8)));
 			pixel_put(&data->gfx, x, y, color);
 		}
 		y++;

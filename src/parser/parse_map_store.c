@@ -6,12 +6,11 @@
 /*   By: bkara <bkara@student.42istanbul.com.tr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:37:59 by bkara             #+#    #+#             */
-/*   Updated: 2026/11/28 14:38:01 by bkara            ###   ########.fr       */
+/*   Updated: 2026/11/28 17:40:45 by sdadak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-#include <limits.h>
 
 static int	add_map_row(t_plan *plan, char *row)
 {
@@ -36,6 +35,7 @@ static int	add_map_row(t_plan *plan, char *row)
 	plan->height++;
 	return (0);
 }
+
 int	store_map_line(t_project *data, char *line)
 {
 	char	*row;
@@ -60,6 +60,7 @@ int	store_map_line(t_project *data, char *line)
 		data->plan.width = (int)len;
 	return (0);
 }
+
 static char	*build_padded_row(char *old_row, int target_width)
 {
 	char	*new_row;

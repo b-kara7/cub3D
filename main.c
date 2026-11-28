@@ -6,7 +6,7 @@
 /*   By: bkara <bkara@student.42istanbul.com.tr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:38:59 by bkara             #+#    #+#             */
-/*   Updated: 2026/11/28 14:39:06 by bkara            ###   ########.fr       */
+/*   Updated: 2026/11/28 17:32:25 by sdadak           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ int	main(int argc, char **argv)
 	}
 	else
 		ret = 1;
-	
 	clear_graphics(&data);
 	clear_parser(&data);
 	return (ret);
