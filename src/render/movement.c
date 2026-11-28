@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   movement.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sdadak <sdadak@student.42istanbul.com.tr>  +#+  +:+       +#+        */
+/*   By: betul <betul@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 21:36:37 by sdadak            #+#    #+#             */
-/*   Updated: 2026/11/28 17:48:22 by sdadak           ###   ########.fr       */
+/*   Updated: 2026/11/28 18:38:14 by betul            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,26 +15,40 @@
 static void	move_axis_x(t_project *data, double delta_x)
 {
 	double	margin;
+	int		next_x;
+	int		curr_y;
 
+	margin = 0.0;
 	if (delta_x > 0)
 		margin = 0.2;
-	else
+	else if (delta_x < 0)
 		margin = -0.2;
-	if (data->plan.map[(int)data->actor.location_y]
-		[(int)(data->actor.location_x + delta_x + margin)] != '1')
+	next_x = (int)(data->actor.location_x + delta_x + margin);
+	curr_y = (int)data->actor.location_y;
+	if (curr_y < 0 || curr_y >= data->plan.height
+		|| next_x < 0 || next_x >= data->plan.width)
+		return ;
+	if (data->plan.map[curr_y][next_x] != '1')
 		data->actor.location_x += delta_x;
 }
 
 static void	move_axis_y(t_project *data, double delta_y)
 {
 	double	margin;
+	int		curr_x;
+	int		next_y;
 
+	margin = 0.0;
 	if (delta_y > 0)
 		margin = 0.2;
-	else
+	else if (delta_y < 0)
 		margin = -0.2;
-	if (data->plan.map[(int)(data->actor.location_y + delta_y + margin)]
-		[(int)data->actor.location_x] != '1')
+	curr_x = (int)data->actor.location_x;
+	next_y = (int)(data->actor.location_y + delta_y + margin);
+	if (next_y < 0 || next_y >= data->plan.height
+		|| curr_x < 0 || curr_x >= data->plan.width)
+		return ;
+	if (data->plan.map[next_y][curr_x] != '1')
 		data->actor.location_y += delta_y;
 }
 

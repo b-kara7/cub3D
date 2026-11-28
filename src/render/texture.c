@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   texture.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sdadak <sdadak@student.42istanbul.com.tr>  +#+  +:+       +#+        */
+/*   By: betul <betul@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 21:36:37 by sdadak            #+#    #+#             */
-/*   Updated: 2026/11/28 17:48:55 by sdadak           ###   ########.fr       */
+/*   Updated: 2026/11/28 18:38:33 by betul            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,5 +42,9 @@ int	calc_tex_col(t_project *data, t_texture *tex)
 		tex_x = tex->width_x - tex_x - 1;
 	if (data->ray.hit_axis == 1 && data->ray.direction_y < 0)
 		tex_x = tex->width_x - tex_x - 1;
+	if (tex_x < 0)
+		tex_x = 0;
+	if (tex_x >= tex->width_x)
+		tex_x = tex->width_x - 1;
 	return (tex_x);
 }

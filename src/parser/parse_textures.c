@@ -3,14 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   parse_textures.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkara <bkara@student.42istanbul.com.tr>    +#+  +:+       +#+        */
+/*   By: betul <betul@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:38:22 by bkara             #+#    #+#             */
-/*   Updated: 2026/11/28 14:38:24 by bkara            ###   ########.fr       */
+/*   Updated: 2026/11/28 18:35:57 by betul            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+static int	has_xpm_extension(char *path)
+{
+	int	len;
+
+	if (!path)
+		return (0);
+	len = ft_strlen(path);
+	if (len <= 4)
+		return (0);
+	if (path[len - 5] == '/')
+		return (0);
+	if (ft_strncmp(path + len - 4, ".xpm", 4) != 0)
+		return (0);
+	return (1);
+}
 
 static int	check_texture_path(char *path)
 {
@@ -20,6 +36,8 @@ static int	check_texture_path(char *path)
 
 	if (!path || !*path)
 		return (report_error("Texture path is missing."));
+	if (!has_xpm_extension(path))
+		return (report_error("Texture file has to end with .xpm"));
 	fd = open(path, O_RDONLY);
 	if (fd < 0)
 		return (report_error("Could not open texture file."));

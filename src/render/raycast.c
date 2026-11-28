@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sdadak <sdadak@student.42istanbul.com.tr>  +#+  +:+       +#+        */
+/*   By: betul <betul@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 13:45:58 by sdadak            #+#    #+#             */
-/*   Updated: 2026/11/28 17:48:36 by sdadak           ###   ########.fr       */
+/*   Updated: 2026/11/28 18:38:00 by betul            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,14 @@ static void	init_ray(t_project *data, int x)
 		+ data->actor.camera_plane_y * cam_x;
 	data->ray.grid_x = (int)data->actor.location_x;
 	data->ray.grid_y = (int)data->actor.location_y;
-	data->ray.edge_gap_x = fabs(1.0 / data->ray.direction_x);
-	data->ray.edge_gap_y = fabs(1.0 / data->ray.direction_y);
+	if (data->ray.direction_x == 0)
+		data->ray.edge_gap_x = 1e30;
+	else
+		data->ray.edge_gap_x = fabs(1.0 / data->ray.direction_x);
+	if (data->ray.direction_y == 0)
+		data->ray.edge_gap_y = 1e30;
+	else
+		data->ray.edge_gap_y = fabs(1.0 / data->ray.direction_y);
 }
 
 void	raycast(t_project *data)
