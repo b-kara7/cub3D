@@ -1,12 +1,13 @@
 NAME		= cub3D
 CC			= cc
-CFLAGS		= -Wall -Wextra -Werror -std=c99
+CFLAGS		= -Wall -Wextra -Werror
 INCLUDES	= -I. -Ilibft -Ignl -Imlx
 LIBFT_DIR	= libft
 LIBFT		= $(LIBFT_DIR)/libft.a
 MLX_DIR		= mlx
 MLX_LIB		= $(MLX_DIR)/libmlx.a
 MLX_FLAGS	= -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
+HEADERS		= cub3d.h gnl/get_next_line.h
 
 SRCS		= main.c \
 			  src/parser/init_project.c \
@@ -34,6 +35,7 @@ SRCS		= main.c \
 			  src/render/texture.c \
 			  src/render/movement.c \
 			  src/render/input.c \
+			  src/parser/parse_step_plan.c \
 
 OBJS		= $(SRCS:.c=.o)
 
@@ -48,7 +50,7 @@ $(LIBFT):
 $(MLX_LIB):
 	$(MAKE) -C $(MLX_DIR)
 
-%.o: %.c
+%.o: %.c $(HEADERS)
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:

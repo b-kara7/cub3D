@@ -61,7 +61,7 @@ int	check_step_plan(t_project *data)
 	ft_bzero(seen, (size_t)data->plan.height * data->plan.width);
 	fill_open_step(&data->plan, seen, y, x);
 	if (has_unseen_cell(&data->plan, seen, "0NSEW"))
-		return (free(seen), report_error("Map has disconnected areas."));
+		return (free(seen), report_error("There is a separate map."));
 	ft_bzero(seen, (size_t)data->plan.height * data->plan.width);
 	fill_plan_step(&data->plan, seen, y, x);
 	if (has_unseen_cell(&data->plan, seen, "01NSEW"))
