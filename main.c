@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: bkara <bkara@student.42istanbul.com.tr>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/28 14:38:59 by bkara             #+#    #+#             */
+/*   Updated: 2026/11/28 14:39:06 by bkara            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 
 int	main(int argc, char **argv)
@@ -11,7 +23,6 @@ int	main(int argc, char **argv)
 	ret = parse_file(&data, argv[1]);
 	if (ret == 0)
 	{
-		/* Her şey geçerli, motoru başlatıyoruz! */
 		start_game(&data);
 	}
 	else

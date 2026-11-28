@@ -8,10 +8,8 @@
 # define SCREEN_WIDTH 800
 # define SCREEN_HEIGHT 600
 
-/* Hız Ayarları */
 # define MOVE_SPEED 0.01
 # define ROT_SPEED 0.01
-/* Klavye Tuş Kodları */
 # define KEY_ESC 65307
 # define KEY_W 119
 # define KEY_A 97
@@ -33,29 +31,21 @@
 # include "mlx.h"
 
 
-
-/* Harita verileri */
-
 typedef struct s_plan
 {
     char    **map;
-    int     width; // sütun sayısı
-    int     height; // satır sayısı
+    int     width;
+    int     height;
 }   t_plan;
-
-/* Oyuncu ve kamera verileri */
-
 typedef struct s_actor
 {
-	double	location_x; // oyuncunun konumu
+	double	location_x;
 	double	location_y;
-	double	look_x; // Bakış yönü vektörünün bileşenleri; açı değeri değil.
+	double	look_x;
 	double	look_y;
-	double	camera_plane_x; // Bakış yönüne dik, görüş genişliğini belirleyen kamera düzlemi vektörünün bileşenleri.
+	double	camera_plane_x;
 	double	camera_plane_y;
 }	t_actor;
-
-/* Gorunum ayarlari ve grafik kaynaklari */
 
 typedef struct s_texture
 {
@@ -86,25 +76,22 @@ typedef struct s_gfx
 	int			endian;
 }	t_gfx;
 
-
-/* Tek bir isinin DDA ve cizim verileri */
-
 typedef struct s_ray
 {
-	double	direction_x;    /* Işının x yönü */
-	double	direction_y;    /* Işının y yönü */
-	int		grid_x;         /* Kontrol edilen harita sütunu */
-	int		grid_y;         /* Kontrol edilen harita satırı */
-	double	next_edge_x;    /* Sonraki x sınırına ulaşma parametresi */
-	double	next_edge_y;    /* Sonraki y sınırına ulaşma parametresi */
-	double	edge_gap_x;     /* X sınırları arasındaki parametre artışı */
-	double	edge_gap_y;     /* Y sınırları arasındaki parametre artışı */
-	double	wall_distance;  /* Kamera düzlemine dik duvar uzaklığı */
-	int		step_x;         /* X hücre adımı: -1 veya +1 */
-	int		step_y;         /* Y hücre adımı: -1 veya +1 */
-	int		hit_axis;       /* Çarpılan sınırın ekseni: 0 = x, 1 = y */
-	int		draw_top;       /* Duvar sütununun ekrandaki üst sınırı */
-	int		draw_bottom;    /* Duvar sütununun ekrandaki alt sınırı */
+	double	direction_x;
+	double	direction_y;
+	int		grid_x;
+	int		grid_y;
+	double	next_edge_x;
+	double	next_edge_y;
+	double	edge_gap_x;
+	double	edge_gap_y;
+	double	wall_distance;
+	int		step_x;
+	int		step_y;
+	int		hit_axis;
+	int		draw_top;
+	int		draw_bottom;
 }	t_ray;
 
 typedef struct s_keys
@@ -117,14 +104,12 @@ typedef struct s_keys
 	int	right;
 }	t_keys;
 
-/* Projenin ana verileri */
-
 typedef struct s_project
 {
-	t_plan	plan;   /* Harita ve boyutları */
-	t_actor	actor;  /* Oyuncunun konumu, yönü ve kamera düzlemi */
-	t_gfx	gfx;    /* Renkler, texture'lar ve MLX kaynakları */
-	t_ray	ray;    /* İşlenen ışının hesapları */
+	t_plan	plan;
+	t_actor	actor;
+	t_gfx	gfx;
+	t_ray	ray;
 	t_keys	keys;
 }	t_project;
 
@@ -156,7 +141,6 @@ void	start_game(t_project *data);
 int	validate_textures(t_project *data);
 int	check_texture_files(t_project *data);
 void	clear_graphics(t_project *data);
-
 void		pixel_put(t_gfx *gfx, int x, int y, int color);
 int			render_frame(t_project *data);
 void		render_background(t_project *data);
@@ -171,6 +155,5 @@ void		move_player(t_project *data, double delta_x, double delta_y);
 void		rotate_player(t_project *data, double angle);
 int			key_press(int keycode, t_project *data);
 int			key_release(int keycode, t_project *data);
-
 
 #endif

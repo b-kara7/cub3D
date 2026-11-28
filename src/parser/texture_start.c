@@ -1,13 +1,25 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   texture_start.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: bkara <bkara@student.42istanbul.com.tr>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/28 14:38:29 by bkara             #+#    #+#             */
+/*   Updated: 2026/11/28 14:38:31 by bkara            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 
 void	texture_start(t_texture *texture)
 {
-	texture->file_path = NULL; /* Texture dosyasinin yolu */
-	texture->image = NULL;     /* MLX goruntu nesnesi */
-	texture->pixel_data = NULL; /* Piksel belleginin adresi */
-	texture->width_x = 0;       /* Genislik: piksel */
-	texture->height_y = 0;       /* Yukseklik: piksel */
-	texture->pixel_bits = 0;   /* Piksel basina bit */
-	texture->line_bytes = 0;   /* Satir basina byte */
-	texture->byte_order = 0;   /* Byte sirasi */
+	texture->file_path = NULL;
+	texture->image = NULL;
+	texture->pixel_data = NULL;
+	texture->width_x = 0;
+	texture->height_y = 0;
+	texture->pixel_bits = 0;
+	texture->line_bytes = 0;
+	texture->byte_order = 0;
 }
