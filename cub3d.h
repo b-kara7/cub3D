@@ -8,8 +8,8 @@
 # define SCREEN_WIDTH 800
 # define SCREEN_HEIGHT 600
 
-# define MOVE_SPEED 0.01
-# define ROT_SPEED 0.01
+# define MOVE_SPEED 0.05
+# define ROT_SPEED 0.05
 # define KEY_ESC 65307
 # define KEY_W 119
 # define KEY_A 97
