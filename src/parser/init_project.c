@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_project.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: betul <betul@student.42.fr>                +#+  +:+       +#+        */
+/*   By: bkara <bkara@student.42istanbul.com.tr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:34:31 by bkara             #+#    #+#             */
-/*   Updated: 2026/11/29 22:06:14 by betul            ###   ########.fr       */
+/*   Updated: 2026/11/28 14:36:43 by bkara            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static void	init_actor(t_actor *actor)
 	actor->camera_plane_y = 0;
 }
 
-void	 init_project(t_project *data)
+void	init_project(t_project *data)
 {
 	init_plan(&data->plan);
 	init_actor(&data->actor);
