@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkara <bkara@student.42istanbul.com.tr>    +#+  +:+       +#+        */
+/*   By: betul <betul@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 18:45:24 by bkara             #+#    #+#             */
-/*   Updated: 2026/11/28 20:22:35 by bkara            ###   ########.fr       */
+/*   Updated: 2026/12/01 00:01:49 by betul            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,12 +133,9 @@ int			store_map_line(t_project *data, char *line);
 int			config_matches(char *line, char *name);
 int			config_complete(t_project *data);
 int			is_map_row(char *line);
-int			check_args(int argc, char **argv);
 void		init_project(t_project *data);
 int			parse_color_value(char *value, int *out);
 int			check_args(int argc, char **argv);
-int			parse_file(t_project *data, char *filename);
-int			store_map_line(t_project *data, char *line);
 void		clear_parser(t_project *data);
 int			report_error(char *message);
 int			pad_map(t_plan *plan);
@@ -165,11 +162,7 @@ int			calc_tex_col(t_project *data, t_texture *tex);
 void		handle_movement(t_project *data);
 void		move_player(t_project *data, double delta_x, double delta_y);
 void		rotate_player(t_project *data, double angle);
-int			key_press(int keycode, t_project *data);
 int			key_release(int keycode, t_project *data);
-void		set_player_direction(t_actor *actor, char direction);
-int			check_map_closed(t_project *data);
 int			check_step_plan(t_project *data);
-int			close_window(t_project *data);
 
 #endif
