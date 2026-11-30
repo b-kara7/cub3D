@@ -38,9 +38,9 @@ int	calc_tex_col(t_project *data, t_texture *tex)
 			+ data->ray.wall_distance * data->ray.direction_x;
 	wall_x -= floor(wall_x);
 	tex_x = (int)(wall_x * (double)tex->width_x);
-	if (data->ray.hit_axis == 0 && data->ray.direction_x > 0)
+	if (data->ray.hit_axis == 0 && data->ray.direction_x < 0)
 		tex_x = tex->width_x - tex_x - 1;
-	if (data->ray.hit_axis == 1 && data->ray.direction_y < 0)
+	if (data->ray.hit_axis == 1 && data->ray.direction_y > 0)
 		tex_x = tex->width_x - tex_x - 1;
 	if (tex_x < 0)
 		tex_x = 0;
