@@ -3,42 +3,50 @@
 /*                                                        :::      ::::::::   */
 /*   parse_step_plan.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkara <bkara@student.42istanbul.com.tr>    +#+  +:+       +#+        */
+/*   By: betul <betul@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 18:45:57 by bkara             #+#    #+#             */
-/*   Updated: 2026/11/28 20:25:00 by bkara            ###   ########.fr       */
+/*   Updated: 2026/11/30 19:27:09 by betul            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static void	fill_open_step(t_plan *plan, char *seen, int y, int x)
-{
-	if (y < 0 || y >= plan->height || x < 0 || x >= plan->width)
-		return ;
-	if (seen[y * plan->width + x] || !ft_strchr("0NSEW", plan->map[y][x]))
-		return ;
-	seen[y * plan->width + x] = 1;
-	fill_open_step(plan, seen, y - 1, x);
-	fill_open_step(plan, seen, y + 1, x);
-	fill_open_step(plan, seen, y, x - 1);
-	fill_open_step(plan, seen, y, x + 1);
-}
 
-static void	fill_plan_step(t_plan *plan, char *seen, int y, int x)
+
+static void	fill_step(t_plan *plan, char *seen, int y, int x)
 {
 	if (y < 0 || y >= plan->height || x < 0 || x >= plan->width)
 		return ;
 	if (seen[y * plan->width + x] || plan->map[y][x] == ' ')
 		return ;
 	seen[y * plan->width + x] = 1;
-	fill_plan_step(plan, seen, y - 1, x);
-	fill_plan_step(plan, seen, y + 1, x);
-	fill_plan_step(plan, seen, y, x - 1);
-	fill_plan_step(plan, seen, y, x + 1);
+	fill_step(plan, seen, y - 1, x);
+	fill_step(plan, seen, y + 1, x);
+	fill_step(plan, seen, y, x - 1);
+	fill_step(plan, seen, y, x + 1);
 }
 
-static int	has_unseen_cell(t_plan *plan, char *seen, char *set)
+static void	set_walls(t_plan *plan, char *seen)
+{
+	int	y;
+	int	x;
+
+	y = 0;
+	while (y < plan->height)
+	{
+		x = 0;
+		while (x < plan->width)
+		{
+			if (plan->map[y][x] == '1')
+				seen[y * plan->width + x] = 2;
+			x++;
+		}
+		y++;
+	}
+}
+
+static int	check_zero(t_plan *plan, char *seen, char *set)
 {
 	int	y;
 	int	x;
@@ -59,25 +67,33 @@ static int	has_unseen_cell(t_plan *plan, char *seen, char *set)
 	return (0);
 }
 
+static int	free_and_error(char *buf, char *msg)
+{
+	free(buf);
+	return (report_error(msg));
+}
 int	check_step_plan(t_project *data)
 {
 	char	*seen;
+	size_t	cell_count;
 	int		y;
 	int		x;
 
 	if (!data || !data->plan.map || find_player_pos(&data->plan, &y, &x))
 		return (1);
-	seen = malloc((size_t)data->plan.height * data->plan.width);
+	cell_count = (size_t)data->plan.height * data->plan.width;
+	seen = malloc(cell_count);
 	if (!seen)
 		return (report_error("Could not allocate map check buffer."));
-	ft_bzero(seen, (size_t)data->plan.height * data->plan.width);
-	fill_open_step(&data->plan, seen, y, x);
-	if (has_unseen_cell(&data->plan, seen, "0NSEW"))
-		return (free(seen), report_error("There is a separate map."));
-	ft_bzero(seen, (size_t)data->plan.height * data->plan.width);
-	fill_plan_step(&data->plan, seen, y, x);
-	if (has_unseen_cell(&data->plan, seen, "01NSEW"))
-		return (free(seen), report_error("Multiple maps are not allowed."));
+	ft_bzero(seen, cell_count);
+	set_walls(&data->plan, seen);
+	fill_step(&data->plan, seen, y, x);
+	if (check_zero(&data->plan, seen, "0NSEW"))
+		return (free_and_error(seen, "There is a separate map."));
+	ft_bzero(seen, cell_count);
+	fill_step(&data->plan, seen, y, x);
+	if (check_zero(&data->plan, seen, "01NSEW"))
+		return (free_and_error(seen, "Multiple maps are not allowed."));
 	free(seen);
 	return (0);
 }

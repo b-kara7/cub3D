@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   parse_map_player.c                                 :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: bkara <bkara@student.42istanbul.com.tr>    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/28 14:32:00 by bkara             #+#    #+#             */
-/*   Updated: 2026/11/28 14:37:52 by bkara            ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "cub3d.h"
 
 static int	is_player_char(char c)
@@ -68,7 +56,7 @@ int	check_player_count(t_plan *plan)
 	int	count;
 
 	if (!plan || !plan->map)
-		return (1);
+		return (report_error("Missing map data."));
 	count = count_players_in_map(plan);
 	if (count == 0)
 		return (report_error("Map has no player start position."));
