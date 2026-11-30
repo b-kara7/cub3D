@@ -17,12 +17,12 @@ t_texture	*get_wall_texture(t_project *data)
 	if (data->ray.hit_axis == 0)
 	{
 		if (data->ray.direction_x > 0)
-			return (&data->gfx.west);
-		return (&data->gfx.east);
+			return (&data->gfx.east);
+		return (&data->gfx.west);
 	}
 	if (data->ray.direction_y > 0)
-		return (&data->gfx.north);
-	return (&data->gfx.south);
+		return (&data->gfx.south);
+	return (&data->gfx.north);
 }
 
 int	calc_tex_col(t_project *data, t_texture *tex)
