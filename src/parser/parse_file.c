@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_file.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bkara <bkara@student.42istanbul.com.tr>    +#+  +:+       +#+        */
+/*   By: betul <betul@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:37:28 by bkara             #+#    #+#             */
-/*   Updated: 2026/11/28 18:46:13 by bkara            ###   ########.fr       */
+/*   Updated: 2026/12/01 00:23:13 by betul            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,6 @@ static int	read_lines(t_project *data, int fd)
 int	parse_file(t_project *data, char *filename)
 {
 	int	fd;
-	int	ret;
 
 	if (!data || !filename)
 		return (report_error("Missing project or filename."));
@@ -102,13 +101,18 @@ int	parse_file(t_project *data, char *filename)
 	fd = open(filename, O_RDONLY);
 	if (fd < 0)
 		return (report_error("Could not open map file."));
-	ret = read_lines(data, fd);
+	if (read_lines(data, fd))
+		return (close(fd), 1);
 	close(fd);
-	if (ret)
-		return (ret);
-	if (pad_map(&data->plan) || check_player_count(&data->plan))
+	if (pad_map(&data->plan))
 		return (1);
-	if (check_map_closed(data) || check_step_plan(data) || init_player(data))
+	if (check_player_count(&data->plan))
+		return (1);
+	if (check_map_closed(data))
+		return (1);
+	if (check_step_plan(data))
+		return (1);
+	if (init_player(data))
 		return (1);
 	return (check_texture_files(data));
 }
