@@ -40,6 +40,22 @@ void	set_ray_steps(t_project *data)
 	}
 }
 
+static void	step_dda_ray(t_project *data)
+{
+	if (data->ray.next_edge_x < data->ray.next_edge_y)
+	{
+		data->ray.next_edge_x += data->ray.edge_gap_x;
+		data->ray.grid_x += data->ray.step_x;
+		data->ray.hit_axis = 0;
+	}
+	else
+	{
+		data->ray.next_edge_y += data->ray.edge_gap_y;
+		data->ray.grid_y += data->ray.step_y;
+		data->ray.hit_axis = 1;
+	}
+}
+
 void	execute_dda(t_project *data)
 {
 	int	hit;
@@ -47,19 +63,11 @@ void	execute_dda(t_project *data)
 	hit = 0;
 	while (hit == 0)
 	{
-		if (data->ray.next_edge_x < data->ray.next_edge_y)
-		{
-			data->ray.next_edge_x += data->ray.edge_gap_x;
-			data->ray.grid_x += data->ray.step_x;
-			data->ray.hit_axis = 0;
-		}
-		else
-		{
-			data->ray.next_edge_y += data->ray.edge_gap_y;
-			data->ray.grid_y += data->ray.step_y;
-			data->ray.hit_axis = 1;
-		}
-		if (data->plan.map[data->ray.grid_y][data->ray.grid_x] == '1')
+		step_dda_ray(data);
+		if (data->ray.grid_y < 0 || data->ray.grid_y >= data->plan.height
+			|| data->ray.grid_x < 0 || data->ray.grid_x >= data->plan.width)
+			hit = 1;
+		else if (data->plan.map[data->ray.grid_y][data->ray.grid_x] == '1')
 			hit = 1;
 	}
 	if (data->ray.hit_axis == 0)
